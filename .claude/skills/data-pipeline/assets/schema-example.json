@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Customer Records Schema",
+  "description": "Example schema contract for /validate-schema. Customize per dataset.",
+  "type": "object",
+  "columns": {
+    "user_id": {
+      "type": "string",
+      "nullable": false,
+      "pattern": "^USR-[0-9]{8}$",
+      "unique": true
+    },
+    "email": {
+      "type": "string",
+      "nullable": false,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    "age": {
+      "type": "integer",
+      "nullable": true,
+      "min": 13,
+      "max": 120
+    },
+    "signup_date": {
+      "type": "datetime",
+      "nullable": false,
+      "min": "2018-01-01",
+      "max": "now"
+    },
+    "plan_tier": {
+      "type": "string",
+      "nullable": false,
+      "enum": ["free", "starter", "pro", "enterprise"]
+    },
+    "monthly_revenue": {
+      "type": "number",
+      "nullable": false,
+      "min": 0,
+      "max": 100000
+    },
+    "country": {
+      "type": "string",
+      "nullable": false,
+      "pattern": "^[A-Z]{2}$"
+    }
+  },
+  "rules": [
+    {
+      "id": "R-001",
+      "description": "Free-tier users must have monthly_revenue = 0",
+      "expression": "plan_tier != 'free' OR monthly_revenue == 0"
+    },
+    {
+      "id": "R-002",
+      "description": "Enterprise users must have non-null country",
+      "expression": "plan_tier != 'enterprise' OR country IS NOT NULL"
+    }
+  ]
+}

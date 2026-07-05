@@ -1,0 +1,46 @@
+{
+  "name": "data-pipeline-default",
+  "palette": {
+    "primary": "#0072B2",
+    "secondary": "#E69F00",
+    "accent": "#009E73",
+    "warn": "#D55E00",
+    "muted": "#999999",
+    "categorical": [
+      "#0072B2",
+      "#E69F00",
+      "#009E73",
+      "#CC79A7",
+      "#56B4E9",
+      "#D55E00",
+      "#F0E442",
+      "#000000"
+    ]
+  },
+  "typography": {
+    "font_family": "Inter, system-ui, sans-serif",
+    "title_size": 14,
+    "axis_label_size": 11,
+    "tick_label_size": 10,
+    "caption_size": 9
+  },
+  "layout": {
+    "figsize_default": [8, 5],
+    "figsize_wide": [12, 5],
+    "figsize_square": [6, 6],
+    "dpi": 150,
+    "margin_top": 0.05,
+    "margin_bottom": 0.12,
+    "margin_left": 0.10,
+    "margin_right": 0.05
+  },
+  "grid": {
+    "show": true,
+    "color": "#EEEEEE",
+    "linewidth": 0.5
+  },
+  "spines": {
+    "show": ["bottom", "left"],
+    "hide": ["top", "right"]
+  }
+}

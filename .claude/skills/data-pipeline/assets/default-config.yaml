@@ -1,0 +1,124 @@
+# Default pipeline configuration.
+# Copy to configs/default-config.yaml on first run.
+# Session overrides go to configs/active-config.yaml via /config set.
+
+dataset_path: null              # set by /load
+target_column: null             # set by /set-target
+id_column: null                 # set by /set-id
+date_column: null               # set by /set-date
+
+# Phase skipping
+skip_phases: []                 # list of phase numbers to skip in /run
+
+# Quality thresholds
+quality:
+  missing:
+    drop_column_threshold: 0.50      # drop if > 50% missing
+    indicator_threshold: 0.05        # add indicator column if 5–30% missing
+  outlier:
+    contamination: 0.05              # for Isolation Forest
+    z_threshold: 3
+    iqr_multiplier: 1.5
+  duplicate:
+    fuzzy_levenshtein_max: 2
+    fuzzy_token_set_min: 90
+  scorecard_weights:
+    completeness: 0.25
+    uniqueness: 0.15
+    validity: 0.20
+    consistency: 0.15
+    integrity: 0.25
+
+# Cleaning policy
+cleaning:
+  auto_strategy: median            # default for missing numeric: median | mean
+  preserve_originals: true         # keep _original column on lossy transforms
+  outlier_clip_percentile: 99.5
+
+# EDA
+eda:
+  max_pairs_for_correlation: 30    # sample to top-N by variance if exceeded
+  significance_alpha: 0.05
+  effect_size_min: 0.10            # don't surface findings smaller than this
+
+# Insights
+insights:
+  score_threshold: 9               # out of 15 — drop insights below this
+  max_per_section: 10
+
+# Visualization
+viz:
+  default_renderer: matplotlib     # matplotlib | plotly
+  palette: okabe-ito
+  dpi: 150
+  format: png
+
+# Report
+report:
+  default_format: md               # md | html | pdf | notebook
+  word_budget:
+    executive_summary: 200
+    data_overview: 400
+    data_quality: 400
+    exploratory: 800
+    insights: 1200
+    recommendations: 400
+    appendix: 600
+
+# ML prep (Phase 8 — ML-Ready Formatting): formatting, leakage, output only.
+# The engineered-feature gates live in `feature_eng` below (owned by the
+# feature-engineering-agent); feature-selection gates live in `feature_select`
+# (owned by the feature-selection-agent). ml-prep builds the planned columns and
+# applies the recommended drops — it is the only Phase 8 mutator.
+ml_prep:
+  scaling: standard                # standard | minmax | robust | none
+  leakage_corr_threshold: 0.95     # |r| with target at/above which a feature is flagged & dropped
+  leakage_columns: []              # manual always-exclude list (known leak columns)
+  output_format: parquet           # parquet | feather
+
+# Feature engineering (Phase 8; owned by the feature-engineering-agent, which
+# writes the plan ml-prep builds). Tier A is on by default — the keys here only
+# tune it. Tier B is gated off: each flag can expand the column count or carry
+# leakage risk, so it fires only when explicitly set true.
+feature_eng:
+  # --- Tier A (on by default — tunables only) ---
+  missing_lo: 0.05                 # missingness_indicators: emit <col>__ismissing when the
+  missing_hi: 0.95                 #   column's missing rate falls within [missing_lo, missing_hi]
+  reference_date: null             # date_deltas: ISO date to difference against when only one date column exists
+  # --- Tier B (gated off — set true to enable) ---
+  row_family_aggregates: false     # sum/mean/max/nonnull-count across a declared near-duplicate family
+  families: {}                     # name -> explicit member list OR a user-declared glob (never auto-guessed):
+                                   #   e.g. {V: "V*", card: [card1, card2, card3]}
+  rare_level_flag: false           # emit <col>__israre when a level's frequency < rare_threshold
+  rare_threshold: 0.01
+  auto_ratio: false                # ratios for numeric pairs EDA flagged as related (denominator-zero guarded)
+  interactions: false              # pairwise products / degree-2 polynomial of top-k numerics by target MI
+  interactions_top_k: 5            # cap on features fed to interactions (bounds blow-up)
+  binning: false                   # quantile / domain-edge ordinal bins for skewed numerics (bin edges stored for replay)
+  aggregations: false              # multi-table: group-by child-table features (aggregate before the join)
+
+# Feature selection (Phase 8; owned by the feature-selection-agent, which scores
+# the candidate space — original + the feature-engineering plan — and recommends
+# a keep/drop list. ml-prep applies the drops with user confirmation). The agent
+# only recommends; it never mutates.
+feature_select:
+  enabled: true                    # run the FS recommender in the Phase 8 flow
+  variance_threshold: 1.0e-8       # low-variance / near-constant drop candidate
+  redundancy:
+    corr_threshold: 0.95           # |r| within a cluster above which all-but-one are pruned
+    vif_threshold: 10              # VIF above which multicollinearity is flagged
+  importance:
+    estimator: tree                # tree | linear | none — quick model for importance ranking
+    top_k: null                    # keep top-k by importance (null = threshold-based, not capped)
+  mutual_info:
+    source: logs/phase4-eda.json   # reuse EDA's MI where present; recompute only if absent
+    min_mi: 0.0                    # MI below which a feature is a drop candidate (0 = off)
+  keep_fraction: null              # optional cap: keep only the top fraction by combined relevance
+  domain_keep: []                  # names/globs ALWAYS kept (column-meaning override; wins over scores)
+  domain_drop: []                  # names/globs ALWAYS dropped (e.g. known post-outcome / ID-like columns)
+
+# PDF rendering
+pdf:
+  theme: light                     # light | dark | <path-to-css>
+  page_size: Letter                # Letter | A4
+  toc: true

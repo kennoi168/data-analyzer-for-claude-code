@@ -1,0 +1,48 @@
+# Raw user datasets (often large or confidential — drop them in but don't track)
+data/input/*
+!data/input/.gitkeep
+!data/input/README.md
+
+# Generated pipeline artifacts
+data/output/*
+!data/output/.gitkeep
+!data/output/example/
+data/snapshots/*
+!data/snapshots/.gitkeep
+!data/snapshots/example/
+charts/*
+!charts/.gitkeep
+!charts/README.md
+!charts/example/
+reports/*
+!reports/.gitkeep
+!reports/README.md
+!reports/example/
+exports/*
+!exports/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Local Claude Code settings (project-shared settings stay in .claude/)
+.claude/settings.local.json
+
+# Local active configuration
+configs/active-config.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

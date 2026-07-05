@@ -1,0 +1,35 @@
+# Tooling/metadata for the data-analyzer repo.
+# This repo is a Claude Code agent pipeline, not a distributable package — so
+# there is no [build-system]; this file pins the runtime deps the phase
+# scripts import, plus pytest/pyright config. CI installs via requirements.txt.
+
+[project]
+name = "data-analyzer"
+version = "0.1.0"
+description = "Multi-agent data analysis pipeline (profiling → quality → clean → EDA → insights → viz → report → ML prep)."
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0,<3",
+    "numpy>=1.24,<3",
+    "pyarrow>=14",        # parquet/feather engine for io_utils.load_table
+    "openpyxl>=3.1,<4",   # .xlsx engine for io_utils.load_table
+    "fpdf2>=2.7,<3",      # render_pdf.py
+    "Pillow>=10,<12",     # render_pdf.py image embedding
+    "matplotlib>=3.7,<4", # viz / eda_notebook
+    "seaborn>=0.13,<0.14",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.pyright]
+# The phase scripts are invoked as standalone files; each adds its own
+# directory to sys.path[0] at runtime, so `from io_utils import ...` resolves.
+# Tell Pyright about those roots so the imports check cleanly statically too
+# (this is what lets the per-file `# pyright:` blanket suppressions be removed).
+pythonVersion = "3.11"
+extraPaths = [".claude/skills/data-pipeline/scripts", "scripts"]

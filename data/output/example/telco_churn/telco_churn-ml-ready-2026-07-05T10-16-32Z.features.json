@@ -1,0 +1,1210 @@
+{
+  "dataset": "telco_churn",
+  "timestamp": "2026-07-05T10-16-32Z",
+  "target": "Churn",
+  "id_column": "customerID",
+  "n_rows": 7043,
+  "n_features": 47,
+  "feature_order": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "tenure__bin",
+    "tenure__isnew",
+    "gender=Female",
+    "gender=Male",
+    "Partner=No",
+    "Partner=Yes",
+    "Dependents=No",
+    "Dependents=Yes",
+    "PhoneService=No",
+    "PhoneService=Yes",
+    "MultipleLines=No",
+    "MultipleLines=No phone service",
+    "MultipleLines=Yes",
+    "InternetService=DSL",
+    "InternetService=Fiber optic",
+    "InternetService=No",
+    "OnlineSecurity=No",
+    "OnlineSecurity=No internet service",
+    "OnlineSecurity=Yes",
+    "OnlineBackup=No",
+    "OnlineBackup=No internet service",
+    "OnlineBackup=Yes",
+    "DeviceProtection=No",
+    "DeviceProtection=No internet service",
+    "DeviceProtection=Yes",
+    "TechSupport=No",
+    "TechSupport=No internet service",
+    "TechSupport=Yes",
+    "StreamingTV=No",
+    "StreamingTV=No internet service",
+    "StreamingTV=Yes",
+    "StreamingMovies=No",
+    "StreamingMovies=No internet service",
+    "StreamingMovies=Yes",
+    "Contract=Month-to-month",
+    "Contract=One year",
+    "Contract=Two year",
+    "PaperlessBilling=No",
+    "PaperlessBilling=Yes",
+    "PaymentMethod=Bank transfer (automatic)",
+    "PaymentMethod=Credit card (automatic)",
+    "PaymentMethod=Electronic check",
+    "PaymentMethod=Mailed check"
+  ],
+  "scaler": "standard",
+  "features": [
+    {
+      "name": "SeniorCitizen",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "SeniorCitizen"
+      ],
+      "transforms": [],
+      "stats": {
+        "values": [
+          0,
+          1
+        ]
+      },
+      "note": "already binary 0/1; passed through unscaled"
+    },
+    {
+      "name": "tenure",
+      "dtype": "float64",
+      "source": "original",
+      "from": [
+        "tenure"
+      ],
+      "transforms": [
+        "standard_scale"
+      ],
+      "stats": {
+        "scale_mean": 32.37114865824223,
+        "scale_std": 24.55773742286344,
+        "ddof": 0
+      }
+    },
+    {
+      "name": "MonthlyCharges",
+      "dtype": "float64",
+      "source": "original",
+      "from": [
+        "MonthlyCharges"
+      ],
+      "transforms": [
+        "standard_scale"
+      ],
+      "stats": {
+        "scale_mean": 64.76169246059918,
+        "scale_std": 30.087910854936975,
+        "ddof": 0
+      }
+    },
+    {
+      "name": "TotalCharges",
+      "dtype": "float64",
+      "source": "original",
+      "from": [
+        "TotalCharges"
+      ],
+      "transforms": [
+        "standard_scale"
+      ],
+      "stats": {
+        "scale_mean": 2279.7343035638223,
+        "scale_std": 2266.6335386271107,
+        "ddof": 0
+      }
+    },
+    {
+      "name": "tenure__bin",
+      "dtype": "int8",
+      "source": "engineered",
+      "from": [
+        "tenure"
+      ],
+      "family": "binning",
+      "transforms": [
+        "digitize"
+      ],
+      "params": {
+        "edges": [
+          12,
+          24,
+          48
+        ],
+        "right": false,
+        "encoding": "ordinal",
+        "codes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "labels": [
+          "0-12",
+          "12-24",
+          "24-48",
+          "48+"
+        ]
+      },
+      "leakage_risk": "low"
+    },
+    {
+      "name": "tenure__isnew",
+      "dtype": "int8",
+      "source": "engineered",
+      "from": [
+        "tenure"
+      ],
+      "family": "binning",
+      "transforms": [
+        "binarize_eq0"
+      ],
+      "params": {
+        "threshold": 0,
+        "op": "==",
+        "encoding": "ordinal",
+        "range": [
+          0,
+          1
+        ]
+      },
+      "leakage_risk": "low"
+    },
+    {
+      "name": "gender=Female",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "gender"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Female",
+        "all_levels": [
+          "Female",
+          "Male"
+        ],
+        "output_columns": [
+          "gender=Female",
+          "gender=Male"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "gender=Male",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "gender"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Male",
+        "all_levels": [
+          "Female",
+          "Male"
+        ],
+        "output_columns": [
+          "gender=Female",
+          "gender=Male"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Partner=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Partner"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "Partner=No",
+          "Partner=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Partner=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Partner"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "Partner=No",
+          "Partner=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Dependents=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Dependents"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "Dependents=No",
+          "Dependents=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Dependents=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Dependents"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "Dependents=No",
+          "Dependents=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PhoneService=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PhoneService"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "PhoneService=No",
+          "PhoneService=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PhoneService=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PhoneService"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "PhoneService=No",
+          "PhoneService=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "MultipleLines=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "MultipleLines"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No phone service",
+          "Yes"
+        ],
+        "output_columns": [
+          "MultipleLines=No",
+          "MultipleLines=No phone service",
+          "MultipleLines=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "MultipleLines=No phone service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "MultipleLines"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No phone service",
+        "all_levels": [
+          "No",
+          "No phone service",
+          "Yes"
+        ],
+        "output_columns": [
+          "MultipleLines=No",
+          "MultipleLines=No phone service",
+          "MultipleLines=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "MultipleLines=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "MultipleLines"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No phone service",
+          "Yes"
+        ],
+        "output_columns": [
+          "MultipleLines=No",
+          "MultipleLines=No phone service",
+          "MultipleLines=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "InternetService=DSL",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "InternetService"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "DSL",
+        "all_levels": [
+          "DSL",
+          "Fiber optic",
+          "No"
+        ],
+        "output_columns": [
+          "InternetService=DSL",
+          "InternetService=Fiber optic",
+          "InternetService=No"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "InternetService=Fiber optic",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "InternetService"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Fiber optic",
+        "all_levels": [
+          "DSL",
+          "Fiber optic",
+          "No"
+        ],
+        "output_columns": [
+          "InternetService=DSL",
+          "InternetService=Fiber optic",
+          "InternetService=No"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "InternetService=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "InternetService"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "DSL",
+          "Fiber optic",
+          "No"
+        ],
+        "output_columns": [
+          "InternetService=DSL",
+          "InternetService=Fiber optic",
+          "InternetService=No"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineSecurity=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineSecurity"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineSecurity=No",
+          "OnlineSecurity=No internet service",
+          "OnlineSecurity=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineSecurity=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineSecurity"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineSecurity=No",
+          "OnlineSecurity=No internet service",
+          "OnlineSecurity=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineSecurity=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineSecurity"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineSecurity=No",
+          "OnlineSecurity=No internet service",
+          "OnlineSecurity=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineBackup=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineBackup"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineBackup=No",
+          "OnlineBackup=No internet service",
+          "OnlineBackup=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineBackup=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineBackup"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineBackup=No",
+          "OnlineBackup=No internet service",
+          "OnlineBackup=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "OnlineBackup=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "OnlineBackup"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "OnlineBackup=No",
+          "OnlineBackup=No internet service",
+          "OnlineBackup=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "DeviceProtection=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "DeviceProtection"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "DeviceProtection=No",
+          "DeviceProtection=No internet service",
+          "DeviceProtection=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "DeviceProtection=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "DeviceProtection"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "DeviceProtection=No",
+          "DeviceProtection=No internet service",
+          "DeviceProtection=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "DeviceProtection=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "DeviceProtection"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "DeviceProtection=No",
+          "DeviceProtection=No internet service",
+          "DeviceProtection=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "TechSupport=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "TechSupport"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "TechSupport=No",
+          "TechSupport=No internet service",
+          "TechSupport=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "TechSupport=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "TechSupport"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "TechSupport=No",
+          "TechSupport=No internet service",
+          "TechSupport=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "TechSupport=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "TechSupport"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "TechSupport=No",
+          "TechSupport=No internet service",
+          "TechSupport=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingTV=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingTV"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingTV=No",
+          "StreamingTV=No internet service",
+          "StreamingTV=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingTV=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingTV"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingTV=No",
+          "StreamingTV=No internet service",
+          "StreamingTV=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingTV=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingTV"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingTV=No",
+          "StreamingTV=No internet service",
+          "StreamingTV=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingMovies=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingMovies"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingMovies=No",
+          "StreamingMovies=No internet service",
+          "StreamingMovies=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingMovies=No internet service",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingMovies"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No internet service",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingMovies=No",
+          "StreamingMovies=No internet service",
+          "StreamingMovies=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "StreamingMovies=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "StreamingMovies"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "No internet service",
+          "Yes"
+        ],
+        "output_columns": [
+          "StreamingMovies=No",
+          "StreamingMovies=No internet service",
+          "StreamingMovies=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Contract=Month-to-month",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Contract"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Month-to-month",
+        "all_levels": [
+          "Month-to-month",
+          "One year",
+          "Two year"
+        ],
+        "output_columns": [
+          "Contract=Month-to-month",
+          "Contract=One year",
+          "Contract=Two year"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Contract=One year",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Contract"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "One year",
+        "all_levels": [
+          "Month-to-month",
+          "One year",
+          "Two year"
+        ],
+        "output_columns": [
+          "Contract=Month-to-month",
+          "Contract=One year",
+          "Contract=Two year"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "Contract=Two year",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "Contract"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Two year",
+        "all_levels": [
+          "Month-to-month",
+          "One year",
+          "Two year"
+        ],
+        "output_columns": [
+          "Contract=Month-to-month",
+          "Contract=One year",
+          "Contract=Two year"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaperlessBilling=No",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaperlessBilling"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "No",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "PaperlessBilling=No",
+          "PaperlessBilling=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaperlessBilling=Yes",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaperlessBilling"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Yes",
+        "all_levels": [
+          "No",
+          "Yes"
+        ],
+        "output_columns": [
+          "PaperlessBilling=No",
+          "PaperlessBilling=Yes"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaymentMethod=Bank transfer (automatic)",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaymentMethod"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Bank transfer (automatic)",
+        "all_levels": [
+          "Bank transfer (automatic)",
+          "Credit card (automatic)",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "output_columns": [
+          "PaymentMethod=Bank transfer (automatic)",
+          "PaymentMethod=Credit card (automatic)",
+          "PaymentMethod=Electronic check",
+          "PaymentMethod=Mailed check"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaymentMethod=Credit card (automatic)",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaymentMethod"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Credit card (automatic)",
+        "all_levels": [
+          "Bank transfer (automatic)",
+          "Credit card (automatic)",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "output_columns": [
+          "PaymentMethod=Bank transfer (automatic)",
+          "PaymentMethod=Credit card (automatic)",
+          "PaymentMethod=Electronic check",
+          "PaymentMethod=Mailed check"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaymentMethod=Electronic check",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaymentMethod"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Electronic check",
+        "all_levels": [
+          "Bank transfer (automatic)",
+          "Credit card (automatic)",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "output_columns": [
+          "PaymentMethod=Bank transfer (automatic)",
+          "PaymentMethod=Credit card (automatic)",
+          "PaymentMethod=Electronic check",
+          "PaymentMethod=Mailed check"
+        ]
+      },
+      "encoding": "one_hot"
+    },
+    {
+      "name": "PaymentMethod=Mailed check",
+      "dtype": "int8",
+      "source": "original",
+      "from": [
+        "PaymentMethod"
+      ],
+      "transforms": [
+        "one_hot"
+      ],
+      "params": {
+        "category": "Mailed check",
+        "all_levels": [
+          "Bank transfer (automatic)",
+          "Credit card (automatic)",
+          "Electronic check",
+          "Mailed check"
+        ],
+        "output_columns": [
+          "PaymentMethod=Bank transfer (automatic)",
+          "PaymentMethod=Credit card (automatic)",
+          "PaymentMethod=Electronic check",
+          "PaymentMethod=Mailed check"
+        ]
+      },
+      "encoding": "one_hot"
+    }
+  ],
+  "target_spec": {
+    "name": "Churn",
+    "type": "binary",
+    "classes": [
+      0,
+      1
+    ],
+    "mapping": {
+      "No": 0,
+      "Yes": 1
+    },
+    "distribution": {
+      "0": 5174,
+      "1": 1869
+    }
+  },
+  "replay_note": "Reconstruct the training space from this file alone: (1) drop customerID; (2) tenure__bin = digitize(tenure_raw, [12,24,48], right=False); tenure__isnew = (tenure_raw==0); both from RAW tenure BEFORE scaling; (3) one-hot each categorical to its 'output_columns'; (4) standardize tenure/MonthlyCharges/TotalCharges with scale_mean/scale_std (ddof=0); (5) SeniorCitizen passes through 0/1; (6) map target Yes->1/No->0."
+}
